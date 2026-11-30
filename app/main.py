@@ -51,7 +51,11 @@ def root() -> dict[str, str]:
 def health_check() -> dict[str, str]:
     """Liveness probe endpoint."""
     return {"status": "ok"}
-
+    
+@app.get("/healthv1", tags=["meta"])
+def health_check() -> dict[str, str]:
+    """Liveness probe endpoint."""
+    return {"status": "ok"}
 
 @app.get("/products", response_model=list[Product], tags=["products"])
 def list_products() -> list[Product]:
